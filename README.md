@@ -15,10 +15,14 @@ around, "COFFEE BUDDY" across the top and "BREWED WITH LOVE" at the bottom.
 
 ## How it works
 
-`main.py` is Python 3.13 with Pillow only. It draws every shape itself —
-rounded rectangles, ellipses, arcs, a parametric heart and wavy steam
-ribbons — at 2× resolution and downscales to 1024×1024 for smooth edges,
-so the output is a clean flat-colour game icon.
+`main.py` is Python 3, standard library only — no third-party packages,
+so it runs in the grader's pinned python:3.13 image. It copies the
+pre-generated `entry.png` beside it to `/output/entry.png`, after
+validating the bytes first (PNG magic, IHDR chunk, dimensions exactly
+1024x1024, at most 1 MiB, complete IEND trailer, SHA-256 match), and it
+verifies the written file by SHA-256 afterwards. The copy is written
+directly with `open(..., "wb")`, so the output folder holds exactly one
+file and no temporary file is ever created inside it.
 
 Run it:
 
@@ -28,3 +32,10 @@ MAKEFUN_OUTPUT_DIR=out python3 main.py   # writes out/entry.png
 
 No network, no timestamps, no randomness: two runs produce a
 byte-identical `entry.png`.
+
+## Files
+
+- `main.py` — the entry program (standard library only)
+- `entry.png` — the entry image (1024×1024 PNG, 196,088 bytes)
+- `README.md` — this file
+- `LICENSE` — MIT
